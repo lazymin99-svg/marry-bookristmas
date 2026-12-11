@@ -13,7 +13,7 @@ export default async function handler(req, res) {
   try {
     const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent', {
       method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
-      body: JSON.stringify({ systemInstruction: { parts: [{ text: SYS + (book ? `\n현재 대화 도서: ${String(book).slice(0, 100)}` : '') }] }, contents, generationConfig: { temperature: 0.8, maxOutputTokens: 4096 } })
+      body: JSON.stringify({ systemInstruction: { parts: [{ text: SYS + (book ? `\n현재 대화 도서: ${String(book).slice(0, 100)}` : '') }] }, contents, generationConfig: { temperature: 0.8, maxOutputTokens: 4096, thinkingConfig: { thinkingBudget: 0 } }
     });
     const j = await r.json();
     if (!r.ok) throw new Error(j.error?.message || 'Gemini 오류');
