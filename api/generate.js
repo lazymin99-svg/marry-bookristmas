@@ -16,6 +16,7 @@ export default async function handler(req, res) {
       body: JSON.stringify({ systemInstruction: { parts: [{ text: SYS + (book ? `\n현재 대화 도서: ${String(book).slice(0, 100)}` : '') }] }, contents, generationConfig: { temperature: 0.8, maxOutputTokens: 4096, thinkingConfig: { thinkingBudget: 0 } }
     });
     const j = await r.json();
+    console.log('Gemini finishReason:', j.candidates?.[0]?.finishReason);
     if (!r.ok) throw new Error(j.error?.message || 'Gemini 오류');
     const text = (j.candidates?.[0]?.content?.parts || []).map(p => p.text || '').join('').trim();
     if (!text) throw new Error('산타가 답변을 만들지 못했어요. 다시 물어봐 주세요.');
