@@ -215,15 +215,7 @@ const A=window.A={go:wrap(go),close:()=>$('#modal').innerHTML='',
     let msg='트리에 메모를 걸었어요!';try{const s=await api('/api/score',{action:'memo',memoId:r.id});if(s.points)msg+=` +${s.points}P`;await refreshMe()}catch(e){msg+=' (포인트 적립은 실패했어요)'}
     A.close();toast(msg);sfx('correct');go(V)}),
   ask:wrap(async t=>{const i=$('#si');t=(t||i.value).trim();if(!t||busy)return;busy=true;i.value='';const box=$('#chat');chat.push({role:'user',text:t});box.insertAdjacentHTML('beforeend',bub(chat.at(-1))+'<div class="bub dots" id="ty">산타가 생각하는 중</div>');box.lastElementChild.scrollIntoView();
-    try{const r=await api('/api/generate',{messages:chat,book:$('#sb').value});
-        chat.push({role:'model',text:r.text});
-        
-        console.log('API 응답:', r.text);
-        console.log('API 응답 글자 수:', r.text.length);
-        console.log('Firestore 저장 직전:', chat.at(-1).text);
-        console.log('저장 직전 글자 수:', chat.at(-1).text.length);
-      
-      $('#ty').outerHTML=bub(chat.at(-1));
+    try{const r=await api('/api/generate',{messages:chat,book:$('#sb').value});chat.push({role:'model',text:r.text});$('#ty').outerHTML=bub(chat.at(-1));
       await setDoc(doc(fb.db,'santaChats',U.uid),{uid:U.uid,messages:chat.slice(-40),updatedAt:serverTimestamp()})}
     catch(e){chat.pop();$('#ty')?.remove();toast(err(e))}finally{busy=false}}),
   reset:wrap(async()=>{await setDoc(doc(fb.db,'santaChats',U.uid),{uid:U.uid,messages:[],updatedAt:serverTimestamp()});go('santa')}),
