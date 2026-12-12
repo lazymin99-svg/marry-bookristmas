@@ -34,3 +34,10 @@ label{font-weight:700;font-size:14px;display:flex;justify-content:space-between}
 .fall{margin-left:30px}#toast{position:fixed;left:50%;bottom:90px;transform:translate(-50%,20px);background:var(--ink);color:var(--cream);padding:10px 18px;border-radius:99px;z-index:99;opacity:0;pointer-events:none;transition:.25s;max-width:90vw;text-align:center}#toast.on{opacity:1;transform:translate(-50%,0)}
 .login{text-align:center}.login .logo{font-size:60px}.it{font:italic 600 22px "Playfair Display";color:var(--brown);margin:0}.qa{border:1px dashed var(--line);border-radius:16px;padding:12px;margin:10px 0}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+/* 홈 트리 영역: 테마별 사진 */
+.tree{background-size:cover;background-position:center}
+body[data-bg="0"] .tree{background-image:linear-gradient(rgba(27,20,16,.3),rgba(27,20,16,.5)),url(assets/images/bg0.jpg)}
+body[data-bg="1"] .tree{background-image:linear-gradient(rgba(15,27,43,.3),rgba(15,27,43,.5)),url(assets/images/bg1.jpg)}
+body[data-bg="2"] .tree{background-image:linear-gradient(rgba(43,31,18,.3),rgba(43,31,18,.5)),url(assets/images/bg2.jpg)}
+body[data-bg="3"] .tree{background-image:linear-gradient(rgba(14,43,42,.3),rgba(42,27,68,.5)),url(assets/images/bg3.jpg)}
+.tree .note{color:#fff9f0}
