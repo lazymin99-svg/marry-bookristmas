@@ -92,9 +92,9 @@ ${q?`<section class="card"><span class="chip">오늘의 살롱 퀴즈</span><div
 <div class="row"><div class="card" style="flex:1"><small>나의 레이팅</small><h3>${me.rating}</h3></div><div class="card" style="flex:1"><small>완료한 퀴즈</small><h3>${me.quizzesDone||0}권</h3></div></div>`};
 
 views.tree=async()=>{const ms=await loadMemos();
-  return`<div class="row"><button class="back" onclick="A.go('home')">‹ 서재 홈으로</button><span class="chip">🌲 몰입 모드</span></div><h2 style="text-align:center">겨울밤, 트리에 맺힌 문장들</h2><p class="note" style="text-align:center">부원들이 달아둔 ${ms.length}개의 크리스마스 독서 오너먼트</p>
+  return`<div class="treebg"></div><div class="tview"><div class="row"><button class="back" onclick="A.go('home')">‹ 서재 홈으로</button><span class="chip">🌲 몰입 모드</span></div><h2 style="text-align:center">겨울밤, 트리에 맺힌 문장들</h2><p class="tn" style="text-align:center">부원들이 달아둔 ${ms.length}개의 크리스마스 독서 오너먼트</p>
 ${ms.map((m,i)=>`<div class="card ${i%2?'fall':''}" onclick="A.memo('${m.id}')" style="cursor:pointer"><span class="chip">${ORN[m.ornament]||'🔔'} ${esc(m.ornament)}</span> <small>❤️ ${m.likes||0}</small><h3 style="font-size:18px">“${esc(m.title)}”</h3><small>${m.bookTitle?`《${esc(m.bookTitle)}》 · `:''}${esc(m.nickname)} · 터치하여 읽기 →</small></div>`).join('')||empty('아직 메모가 없어요.')}
-<button class="btn" onclick="A.write()">✨ 나도 트리에 메모 걸기 (+30P)</button>`};
+<button class="btn" onclick="A.write()">✨ 나도 트리에 메모 걸기 (+30P)</button></div>`};
 
 views.santa=async()=>{await loadQuizzes();const s=await getDoc(doc(fb.db,'santaChats',U.uid));chat=s.exists()?s.data().messages||[]:[];
   return`<div class="row"><button class="back" onclick="A.go('home')">‹ 서재로 돌아가기</button><button class="back" onclick="A.reset()">↻ 새 대화</button></div>
