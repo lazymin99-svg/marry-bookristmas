@@ -62,7 +62,7 @@ function shell(h){
   return`<header><b>🎄 메리 북리스마스${dv?' <span class="tag">DEV</span>':''}</b><span class="pill" id="pp">⭐ ${me?.points??0}P</span><span class="av" onclick="A.go('settings')">${avatar(me)}</span></header><main>${h}</main><nav>${(dv?DNAV:NAV).map(([k,i,t])=>`<a class="${k===act?'on':''}" onclick="A.go('${k}')"><i>${i}</i>${t}</a>`).join('')}</nav>`}
 async function go(v,p={}){
   if(!U&&v!=='login')v='login';V=v;P=p;app.innerHTML=shell('<div class="card load">불러오는 중…</div>');
-  try{if(v.startsWith('dev')&&!isDev())throw Error('개발자 권한이 없습니다.');app.innerHTML=shell(await views[v]());scrollTo(0,0)}
+  try{if(v.startsWith('dev')&&!isDev())throw Error('개발자 권한이 없습니다.');app.innerHTML=shell(await views[v]());scrollTo(0,0)};if(v==='santa')sfx('santa')
   catch(e){console.error(e);app.innerHTML=shell(`<div class="card">⚠️ ${esc(err(e))}<br><br><button class="btn" onclick="A.go('${v==='login'?'login':'home'}')">돌아가기</button></div>`)}
 }
 const views={};
